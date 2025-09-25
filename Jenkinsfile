@@ -1,37 +1,41 @@
 pipeline {
     agent any
 
-    environment {
-        AWS_DEFAULT_REGION = "eu-south-2"
-    }
-
     stages {
-        stage('Configure kubeconfig') {
+        stage('build app') {
             steps {
-                withCredentials([[
-                    $class: 'AmazonWebServicesCredentialsBinding',
-                    credentialsId: 'aws-eks-credentials'
-                ]]) {
-                    sh '''
-                        mkdir -p $WORKSPACE/.kube
-                        aws eks update-kubeconfig \
-                          --region $AWS_DEFAULT_REGION \
-                          --name demo-cluster \
-                          --kubeconfig $WORKSPACE/.kube/config
-                        export KUBECONFIG=$WORKSPACE/.kube/config
-                        kubectl get nodes
-                    '''
+                script {
+                    echo "building the application..."
                 }
             }
         }
 
-        stage('Deploy Nginx') {
+        stage('build image') {
             steps {
-                sh '''
-                    export KUBECONFIG=$WORKSPACE/.kube/config
-                    kubectl create deployment nginx-deployment --image=nginx || true
-                    kubectl get deployments
-                '''
+                script {
+                    echo "building the docker image..."
+                }
+            }
+        }
+
+        stage('deploy') {
+            steps {
+                script {
+                    echo "deploying docker image...."
+
+                    withAWS(credentials: 'aws-eks-credentials', region: 'eu-south-2') {
+                        sh '''
+                            # Update kubeconfig for the demo-cluster
+                            aws eks update-kubeconfig --region eu-south-2 --name demo-cluster
+
+                            # Verify connection
+                            kubectl get nodes
+
+                            # Deploy NGINX
+                            kubectl create deployment nginx-deployment --image=nginx || true
+                        '''
+                    }
+                }
             }
         }
     }
