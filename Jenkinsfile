@@ -26,7 +26,12 @@ pipeline {
             steps {
                 script {
                    echo 'deploying docker image....'
-                   sh 'kubectl create deployment nginx-deployment --image=nginx'
+                    // Update kubeconfig inside Jenkins container
+                    sh '''
+                        aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name demo-cluster
+                        kubectl get nodes
+                        kubectl create deployment nginx-deployment --image=nginx
+                    '''
                 }
             }
         }
