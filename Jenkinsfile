@@ -21,7 +21,7 @@ pipeline {
             steps {
                 script {
                    echo 'deploying docker image...'
-                   withKubeConfig([credentialsId: 'lke-credentials', serverUrl: 'https://db9d2d47-429a-4c12-ac25-8bcf79b0aecf.eu-central-2.linodelke.net']) {
+                   withKubeConfig([credentialsId: 'lke-credentials', serverUrl: 'https://ca049624-41a4-4add-8d8c-92691337c3b5.es-mad-1-gw.linodelke.net']) {
                         sh 'kubectl create deployment nginx-deployment --image=nginx'
                    }
                 }
