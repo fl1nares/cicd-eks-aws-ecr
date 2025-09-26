@@ -14,9 +14,11 @@ pipeline {
             steps {
                 script {
                     echo 'incrementing app version...'
-                    sh 'mvn build-helper:parse-version versions:set \
-                        -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
-                        versions:commit'
+                    sh '''
+                        mvn build-helper:parse-version versions:set \
+                          -DnewVersion=\\${parsedVersion.majorVersion}.\\${parsedVersion.minorVersion}.\\${parsedVersion.nextIncrementalVersion} \
+                          versions:commit
+                    '''
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
                     def version = matcher[0][1]
                     env.IMAGE_NAME = "$version-$BUILD_NUMBER"
@@ -35,7 +37,7 @@ pipeline {
             steps {
                 script {
                     echo "building the docker image..."
-                    withCredentials([usernamePassword(credentialsId: 'docker-hub-repo', passwordVariable: 'PASS', usernameVariable: 'USER')]){
+                    withCredentials([usernamePassword(credentialsId: 'docker-hub-repo', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
                         sh "docker build -t fl1nares/demo-app:${IMAGE_NAME} ."
                         sh 'echo $PASS | docker login -u $USER --password-stdin'
                         sh "docker push fl1nares/demo-app:${IMAGE_NAME}"
@@ -45,33 +47,33 @@ pipeline {
         }
         stage('deploy') {
             environment {
-                AWS_ACCESS_KEY_ID     = credentials('jenkins_aws_access_key_id')
+                AWS_ACCESS_KEY_ID = credentials('jenkins_aws_access_key_id')
                 AWS_SECRET_ACCESS_KEY = credentials('jenkins-aws_secret_access_key')
                 APP_NAME = 'java-maven-app'
             }
             steps {
                 script {
                     echo 'deploying docker image...'
-                    // Refresh kubeconfig for the session
                     sh '''
+                        mkdir -p /tmp/.kube
                         aws eks update-kubeconfig \
                           --region eu-south-2 \
                           --name demo-cluster \
-                          --kubeconfig ~/.kube/config
+                          --kubeconfig /tmp/.kube/config
+                        export KUBECONFIG=/tmp/.kube/config
+                        envsubst < kubernetes/deployment.yaml | kubectl apply -f -
+                        envsubst < kubernetes/service.yaml | kubectl apply -f -
                     '''
-                    // Apply manifests
-                    sh 'envsubst < kubernetes/deployment.yaml | kubectl apply -f - --validate=false'
-                    sh 'envsubst < kubernetes/service.yaml | kubectl apply -f - --validate=false'
                 }
             }
         }
-        stage('commit version update'){
+        stage('commit version update') {
             steps {
                 script {
-                    withCredentials([usernamePassword(credentialsId: 'gitlab-credentials', passwordVariable: 'PASS', usernameVariable: 'USER')]){
-                        sh "git remote set-url origin https://${USER}:${PASS}@gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/java-maven-app.git"
+                    withCredentials([usernamePassword(credentialsId: 'gitlab-credentials', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
+                        sh "git remote set-url origin https://${USER}:${PASS}@gitlab.com/twn-devops-bootcamp/latest/11-eks/java-maven-app.git"
                         sh 'git add .'
-                        sh 'git commit -m "ci: version bump"'
+                        sh 'git commit -m "ci: version bump" || echo "No changes to commit"'
                         sh 'git push origin HEAD:jenkins-jobs'
                     }
                 }
