@@ -2,13 +2,6 @@
 
 pipeline {
     agent any
-
-    environment {
-        CLUSTER_NAME = "demo-cluster"
-        AWS_REGION   = "eu-south-2"
-        KUBECONFIG   = "/tmp/.kube/config"
-    }
-
     stages {
         stage('build app') {
             steps {
@@ -17,7 +10,6 @@ pipeline {
                 }
             }
         }
-
         stage('build image') {
             steps {
                 script {
@@ -25,37 +17,37 @@ pipeline {
                 }
             }
         }
-
         stage('deploy') {
-            environment {
-                AWS_ACCESS_KEY_ID     = credentials('jenkins_aws_access_key_id')
-                AWS_SECRET_ACCESS_KEY = credentials('jenkins-aws_secret_access_key')
-            }
             steps {
-                withAWS(region: "${AWS_REGION}", credentials: 'aws-credentials') {
-                    sh '''
-                        echo ">>> Creating kubeconfig..."
-                        mkdir -p /tmp/.kube
-                        aws eks update-kubeconfig \
-                          --region ${AWS_REGION} \
-                          --name ${CLUSTER_NAME} \
-                          --kubeconfig ${KUBECONFIG}
+                withCredentials([
+                    string(credentialsId: 'jenkins_aws_access_key_id', variable: 'AWS_ACCESS_KEY_ID'),
+                    string(credentialsId: 'jenkins-aws_secret_access_key', variable: 'AWS_SECRET_ACCESS_KEY')
+                ]) {
+                    withEnv(["AWS_DEFAULT_REGION=eu-south-2"]) {
+                        script {
+                            echo 'deploying docker image...'
 
-                        echo ">>> Testing cluster connectivity..."
-                        kubectl --kubeconfig=${KUBECONFIG} get nodes
+                            // Configure kubeconfig for this build
+                            sh '''
+                              mkdir -p /tmp/.kube
+                              aws eks update-kubeconfig \
+                                --region eu-south-2 \
+                                --name demo-cluster \
+                                --kubeconfig /tmp/.kube/config
+                            '''
 
-                        echo ">>> Deploying docker image..."
-                        kubectl --kubeconfig=${KUBECONFIG} create deployment nginx-deployment --image=nginx || true
-                        kubectl --kubeconfig=${KUBECONFIG} get deployments
-                    '''
+                            // Use kubeconfig just for this job
+                            withEnv(["KUBECONFIG=/tmp/.kube/config"]) {
+                                sh 'kubectl get nodes'
+                                sh 'kubectl create deployment nginx-deployment --image=nginx || echo "deployment may already exist"'
+                            }
+
+                            // Clean up kubeconfig after build
+                            sh 'rm -f /tmp/.kube/config'
+                        }
+                    }
                 }
             }
-        }
-    }
-
-    post {
-        always {
-            sh 'rm -f /tmp/.kube/config || true'
         }
     }
 }
