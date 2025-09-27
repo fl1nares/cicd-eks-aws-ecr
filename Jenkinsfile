@@ -58,23 +58,8 @@ pipeline {
             steps {
                 script {
                     echo 'deploying docker image...'
-                    sh '''
-
-                        # Export kubeconfig for kubectl
-                        export KUBECONFIG=/tmp/.kube/config
-
-                        # Debug: show cluster context and nodes
-                        kubectl config get-contexts
-                        kubectl get nodes -o wide
-
-                        # Deploy manifests (substitute env vars like IMAGE_NAME)
-                        export IMAGE_NAME=$IMAGE_NAME
-                        envsubst < kubernetes/deployment.yaml | kubectl apply -f -
-                        envsubst < kubernetes/service.yaml | kubectl apply -f -
-
-                        # Verify rollout status
-                        kubectl rollout status deployment/$APP_NAME --timeout=120s
-                    '''
+                    sh 'envsubst < kubernetes/deployment.yaml | kubectl apply -f -'
+                    sh 'envsubst < kubernetes/service.yaml | kubectl apply -f -'
                 }
             }
         }
