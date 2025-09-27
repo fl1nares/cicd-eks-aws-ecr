@@ -66,7 +66,7 @@ pipeline {
                         aws eks update-kubeconfig \
                           --region $AWS_DEFAULT_REGION \
                           --name demo-cluster \
-                          --kubeconfig /tmp/.kube/config
+                          --kubeconfig /var/jenkins_home/.kube/config
 
                         # Export kubeconfig for kubectl
                         export KUBECONFIG=/tmp/.kube/config
