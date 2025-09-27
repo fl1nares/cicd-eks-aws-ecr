@@ -7,7 +7,7 @@ pipeline {
     }
     environment {
         DOCKER_REPO_SERVER = '330673547330.dkr.ecr.eu-central-1.amazonaws.com'
-        DOCKER_REPO = "${DOCKER_REPO_SERVER}/java-maven-app"
+        DOCKER_REPO        = "${DOCKER_REPO_SERVER}/java-maven-app"
     }
     stages {
         stage('increment version') {
@@ -25,6 +25,7 @@ pipeline {
                 }
             }
         }
+
         stage('build app') {
             steps {
                 script {
@@ -33,6 +34,7 @@ pipeline {
                 }
             }
         }
+
         stage('build image') {
             steps {
                 script {
@@ -45,28 +47,40 @@ pipeline {
                 }
             }
         }
+
         stage('deploy') {
             environment {
-                AWS_ACCESS_KEY_ID = credentials('jenkins_aws_access_key_id')
+                AWS_ACCESS_KEY_ID     = credentials('jenkins_aws_access_key_id')
                 AWS_SECRET_ACCESS_KEY = credentials('jenkins-aws_secret_access_key')
-                APP_NAME = 'java-maven-app'
+                AWS_DEFAULT_REGION    = 'eu-south-2'
+                APP_NAME              = 'java-maven-app'
             }
             steps {
                 script {
                     echo 'deploying docker image...'
                     sh '''
+                        # Ensure kubeconfig dir exists
                         mkdir -p /tmp/.kube
+
+                        # Update kubeconfig with latest EKS endpoint
                         aws eks update-kubeconfig \
-                          --region eu-south-2 \
+                          --region $AWS_DEFAULT_REGION \
                           --name demo-cluster \
                           --kubeconfig /tmp/.kube/config
+
+                        # Export kubeconfig for kubectl
                         export KUBECONFIG=/tmp/.kube/config
+
+                        # Deploy manifests (substitute env vars like IMAGE_NAME)
+                        export IMAGE_NAME=$IMAGE_NAME
                         envsubst < kubernetes/deployment.yaml | kubectl apply -f -
                         envsubst < kubernetes/service.yaml | kubectl apply -f -
+
                     '''
                 }
             }
         }
+
         stage('commit version update') {
             steps {
                 script {
