@@ -59,23 +59,21 @@ pipeline {
                 script {
                     echo 'deploying docker image...'
                     sh '''
-                        # Ensure kubeconfig dir exists
-                        mkdir -p /tmp/.kube
-
-                        # Update kubeconfig with latest EKS endpoint
-                        aws eks update-kubeconfig \
-                          --region $AWS_DEFAULT_REGION \
-                          --name demo-cluster \
-                          --kubeconfig /var/jenkins_home/.kube/config
 
                         # Export kubeconfig for kubectl
                         export KUBECONFIG=/tmp/.kube/config
+
+                        # Debug: show cluster context and nodes
+                        kubectl config get-contexts
+                        kubectl get nodes -o wide
 
                         # Deploy manifests (substitute env vars like IMAGE_NAME)
                         export IMAGE_NAME=$IMAGE_NAME
                         envsubst < kubernetes/deployment.yaml | kubectl apply -f -
                         envsubst < kubernetes/service.yaml | kubectl apply -f -
 
+                        # Verify rollout status
+                        kubectl rollout status deployment/$APP_NAME --timeout=120s
                     '''
                 }
             }
