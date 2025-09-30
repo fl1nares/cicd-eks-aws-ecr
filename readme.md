@@ -21,3 +21,6 @@
     </ul>
   </li>
 </ul>
+<p>
+  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/9.png" alt="Demo 7 Tech Stack"/>
+</p>
