@@ -17,5 +17,12 @@
   <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/18.png" alt="Demo 2 Tech Stack"/>
 </p>
 <p>
+  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/21.png" alt="Demo 2 Tech Stack"/>
+</p>
+<p>
+  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/20.png" alt="Demo 2 Tech Stack"/>
+</p>
+
+<p>
   <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/19.png" alt="Demo 2 Tech Stack"/>
 </p>
