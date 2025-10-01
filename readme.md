@@ -13,3 +13,9 @@
   <li>Install kubectl as Jenkins Plugin</li>
   <li>Adjust Jenkinsfile to use Plugin and deploy to LKE cluster</li>
 </ul>
+<p>
+  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/18.png" alt="Demo 2 Tech Stack"/>
+</p>
+<p>
+  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/19.png" alt="Demo 2 Tech Stack"/>
+</p>
