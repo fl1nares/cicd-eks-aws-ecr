@@ -36,11 +36,19 @@ reference in Deployment file</summary>
 </details>
 <details><summary>Update Jenkinsfile</summary>
 
+    see Jenkinsfile
+
 </details>
 <details><summary>Execute Jenkins Pipeline</summary>
 
-<img src="images/8.png" />
+![img_4.png](img_4.png)
 
+![img_3.png](img_3.png)
+
+    kubectl get pod
+    NAME                              READY   STATUS    RESTARTS   AGE
+    java-maven-app-6c564cdcbc-22jzr   1/1     Running   0          4m15s
+    java-maven-app-6c564cdcbc-f6pbv   1/1     Running   0          4m15s
 </details>
 
 
