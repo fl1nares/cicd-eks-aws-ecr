@@ -1,28 +1,36 @@
-<h3>
-  <a href="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/java-maven-app/-/tree/deploy-to-lke?ref_type=heads">
-    CD - Deploy to LKE cluster from Jenkins Pipeline
-  </a>
-</h3>
-<p>
-  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/5.png" alt="Demo 5 Tech Stack" height="50"/>
-</p>
-<p><strong>Technologies used:</strong> Kubernetes, Jenkins, Linode LKE, Docker, Linux</p>
-<p><strong>Project Description:</strong></p>
-<ul>
-  <li>Create K8s clusters on LKE</li>
-  <li>Install kubectl as Jenkins Plugin</li>
-  <li>Adjust Jenkinsfile to use Plugin and deploy to LKE cluster</li>
-</ul>
-<p>
-  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/18.png" alt="Demo 2 Tech Stack"/>
-</p>
-<p>
-  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/21.png" alt="Demo 2 Tech Stack"/>
-</p>
-<p>
-  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/20.png" alt="Demo 2 Tech Stack"/>
-</p>
+### Demo Project 5
+### CD - Deploy to LKE cluster from Jenkins Pipeline
 
-<p>
-  <img src="https://gitlab.com/fran_linares-twn-devops-bootcamp/11-eks/eks-exercises/-/raw/master/images/19.png" alt="Demo 2 Tech Stack"/>
-</p>
+<img src="images/5.png" height="50"/>
+
+**Technologies used:** Kubernetes, Jenkins, Linode LKE, Docker, Linux
+
+**Project Description:**
+
+<details><summary>Create K8s clusters on LKE</summary>
+
+![18.png](images/18.png)
+
+</details>
+<details><summary>Install Kubernetes CLI Plugin on Jenkins</summary>
+
+![21.png](images/21.png)
+
+</details>
+<details><summary>Create Jenkins Credential with kubeconfig file</summary>
+
+    download test-kubeconfig.yaml
+    $env:KUBECONFIG = "$HOME\test-kubeconfig.yaml" #Powershell
+    export KUBECONFIG=~/test-kubeconfig.yaml #bash
+
+</details>
+<details><summary>Create simple Jenkinsfile that deploys to LKE cluster</summary>
+
+![img.png](img.png)
+
+![20.png](images/20.png)
+
+![19.png](images/19.png)
+
+</details>
+
