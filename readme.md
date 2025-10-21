@@ -47,7 +47,7 @@ add this section to deployment.yaml
 </details>
 <details><summary>Execute Jenkins Pipeline</summary>
 
-![img.png](img.png)
+![img_1.png](images/img_1.png)
 
 
 </details>
