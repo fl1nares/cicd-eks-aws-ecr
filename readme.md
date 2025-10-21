@@ -13,18 +13,18 @@
 
 <details><summary>Create ECR Repository</summary>
 
-![img.png](img.png)
+![img.png](images/img.png)
 
 </details>
 <details><summary>Create Credential for ECR repository in Jenkins</summary>
 
-![img_2.png](img_2.png)
+![img_2.png](images/img_2.png)
 
     aws ecr get-login-password --region eu-south-2
 
 Copy the password into the jenkins ecr-credentials AWS user 
 
-![img_1.png](img_1.png)
+![img_1.png](images/img_1.png)
 
 </details>
 <details><summary>Create Secret for AWS ECR Registry in EKS cluster and adjusted
@@ -41,9 +41,9 @@ reference in Deployment file</summary>
 </details>
 <details><summary>Execute Jenkins Pipeline</summary>
 
-![img_4.png](img_4.png)
+![img_4.png](images/img_4.png)
 
-![img_3.png](img_3.png)
+![img_3.png](images/img_3.png)
 
     kubectl get pod
     NAME                              READY   STATUS    RESTARTS   AGE
