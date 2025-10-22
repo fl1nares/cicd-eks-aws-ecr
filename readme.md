@@ -49,6 +49,7 @@ reference in Deployment file</summary>
     NAME                              READY   STATUS    RESTARTS   AGE
     java-maven-app-6c564cdcbc-22jzr   1/1     Running   0          4m15s
     java-maven-app-6c564cdcbc-f6pbv   1/1     Running   0          4m15s
+
 </details>
 
 
