@@ -2,7 +2,7 @@
 ### Complete CI/CD Pipeline with EKS and AWS ECR
 
 <p></p>
-<img src="images/10.png" width="70%" />
+<img src="images/11.png" width="70%" />
 <p></p> 
 
 <img src="images/7.png"  height="50"/>
